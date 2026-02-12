@@ -519,4 +519,5 @@ class TestEngine {
 }
 
 // Global test engine instance
-window.testEngine = new TestEngine();
+var testEngine = new TestEngine();
+window.testEngine = testEngine;

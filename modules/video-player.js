@@ -207,4 +207,5 @@ class VideoPlayer {
 }
 
 // Initialize
-window.videoPlayer = new VideoPlayer();
+var videoPlayer = new VideoPlayer();
+window.videoPlayer = videoPlayer;

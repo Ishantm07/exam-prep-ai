@@ -500,5 +500,5 @@ function getClosingStatement() {
 }
 
 // Global AI interview instance
-// window.aiInterview = new AIInterview(); <- No, actually just new AIInterview(); but assigned to window for clarity and availability in other scripts
-window.aiInterview = new AIInterview();
+var aiInterview = new AIInterview();
+window.aiInterview = aiInterview;

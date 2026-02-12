@@ -264,4 +264,5 @@ class SyllabusManager {
 }
 
 // Global syllabus manager instance
-window.syllabusManager = new SyllabusManager();
+var syllabusManager = new SyllabusManager();
+window.syllabusManager = syllabusManager;

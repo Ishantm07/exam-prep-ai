@@ -442,4 +442,5 @@ class StudyMaterialsManager {
 }
 
 // Initialize
-window.studyMaterialsManager = new StudyMaterialsManager();
+var studyMaterialsManager = new StudyMaterialsManager();
+window.studyMaterialsManager = studyMaterialsManager;
