@@ -1,0 +1,44 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+server
+seeder
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment and Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Node modules (if any)
+node_modules/
+
+# Database files
+*.db
+*.sqlite
+database/examprep_ai.db
+
+# Temporary/Uploads
+tmp/
+uploads/
+backup/

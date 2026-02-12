@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamPrep AI - Government Exam Preparation Platform</title>
+  <meta name="description"
+    content="Comprehensive AI-powered platform for government exam preparation with tests, mock interviews, and 30+ years of syllabus coverage">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Authentication Overlay - Visible by Default -->
+  <div id="authContainer"
+    style="display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%); z-index: 5000; align-items: center; justify-content: center;">
+    <div class="card"
+      style="width: 100%; max-width: 400px; padding: 2.5rem; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span style="font-size: 3rem; display: block; margin-bottom: 0.5rem;">🎓</span>
+        <h1 style="color: var(--text-primary); margin: 0;">ExamPrep AI</h1>
+        <p style="color: var(--text-secondary);">Your journey to success begins here</p>
+      </div>
+
+      <!-- Login View -->
+      <div id="loginView" class="auth-view">
+        <h2 class="mb-md">Welcome Back</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="loginEmail" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="loginPassword" required placeholder="••••••••">
+          </div>
+          <div style="text-align: right; margin-bottom: 1rem;">
+            <a href="#" class="auth-switch-btn" data-target="forgot"
+              style="color: var(--primary); font-size: 0.9rem; text-decoration: none;">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Log In</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary);">
+          Don't have an account? <a href="#" class="auth-switch-btn" data-target="signup"
+            style="color: var(--primary); font-weight: 600;">Sign Up</a>
+        </p>
+      </div>
+
+      <!-- Signup View -->
+      <div id="signupView" class="auth-view" style="display: none;">
+        <h2 class="mb-md">Create Account</h2>
+        <form id="signupForm">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="signupName" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="signupEmail" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="signupPassword" required placeholder="Create a password">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target Exam</label>
+            <select class="form-select" id="signupGoal">
+              <option value="UPSC CSE">UPSC Civil Services</option>
+              <option value="SSC CGL">SSC CGL</option>
+              <option value="Bank PO">Bank PO</option>
+              <option value="Defense">Defense</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Create Account</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary);">
+          Already have an account? <a href="#" class="auth-switch-btn" data-target="login"
+            style="color: var(--primary); font-weight: 600;">Log In</a>
+        </p>
+      </div>
+
+      <!-- Forgot Password View -->
+      <div id="forgotView" class="auth-view" style="display: none;">
+        <h2 class="mb-md">Reset Password</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Enter your email to receive a reset link.</p>
+        <form id="forgotForm">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="forgotEmail" required placeholder="name@example.com">
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Send Reset Link</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem;">
+          <a href="#" class="auth-switch-btn" data-target="login" style="color: var(--text-secondary);">&larr; Back to
+            Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🎓</span>
+          <span>ExamPrep AI</span>
+        </div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">☰</button>
+        <nav class="nav" id="mainNav">
+          <button class="nav-btn active" data-page="dashboard">📊 Dashboard</button>
+          <button class="nav-btn" data-page="tests">📝 Tests</button>
+          <button class="nav-btn" data-page="materials">📚 Materials</button>
+          <!-- <button class="nav-btn" data-page="videos">🎥 Videos</button> -->
+          <button class="nav-btn" data-page="interview">🎤 Interview</button>
+          <button class="nav-btn" data-page="syllabus">📖 Syllabus</button>
+          <button class="nav-btn" data-page="progress">📈 Progress</button>
+          <button class="nav-btn" data-page="profile">👤 Profile</button>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
+      <!-- Dashboard Page -->
+      <div id="dashboard" class="page active">
+        <div class="text-center mb-xl">
+          <h1>Welcome to Your Exam Preparation Hub</h1>
+          <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+            Master government exams with AI-powered practice tests, mock interviews, and comprehensive syllabus coverage
+          </p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-4 mb-xl">
+          <div class="stat-card">
+            <div class="stat-label">Tests Completed</div>
+            <div class="stat-value" id="testsCompleted">0</div>
+            <div class="stat-change positive">
+              <span>↑</span>
+              <span>Keep going!</span>
+            </div>
+          </div>
+
+          <div class="stat-card success">
+            <div class="stat-label">Average Score</div>
+            <div class="stat-value" id="avgScore">0%</div>
+            <div class="stat-change positive">
+              <span>↑</span>
+              <span id="scoreChange">Start testing</span>
+            </div>
+          </div>
+
+          <div class="stat-card warning">
+            <div class="stat-label">Study Streak</div>
+            <div class="stat-value" id="studyStreak">0</div>
+            <div class="stat-change">
+              <span>📅</span>
+              <span>days</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Mock Interviews</div>
+            <div class="stat-value" id="interviewsCompleted">0</div>
+            <div class="stat-change">
+              <span>🎤</span>
+              <span>sessions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-3 mb-xl">
+          <div class="card card-compact">
+            <h3>📝 Practice Tests</h3>
+            <p>Take topic-wise tests or full mock exams to assess your preparation</p>
+            <button class="btn btn-primary btn-lg mt-md" data-page="tests">Start Test</button>
+          </div>
+
+          <div class="card card-compact">
+            <h3>🤖 AI Mock Interview</h3>
+            <p>Practice interviews with our AI bot and get instant feedback</p>
+            <button class="btn btn-primary btn-lg mt-md" data-page="interview">Begin Interview</button>
+          </div>
+
+          <div class="card card-compact">
+            <h3>📚 Study Materials</h3>
+            <p>Comprehensive materials from beginner to advanced level</p>
+            <button class="btn btn-primary btn-lg mt-md" data-page="materials">Browse Materials</button>
+          </div>
+
+          <div class="card card-compact">
+            <h3>🎥 Video Library</h3>
+            <p>Free educational videos from YouTube curated for you</p>
+            <button class="btn btn-primary btn-lg mt-md" data-page="videos">Watch Videos</button>
+          </div>
+
+          <div class="card card-compact">
+            <h3>📖 Syllabus Library</h3>
+            <p>Access 30+ years of syllabus for all major government exams</p>
+            <button class="btn btn-primary btn-lg mt-md" data-page="syllabus">Browse Syllabus</button>
+          </div>
+        </div>
+
+        <!-- Quick Access Grid -->
+        <div class="grid grid-4 mb-xl">
+          <div class="card card-compact text-center">
+            <div style="font-size: 2.5rem; margin-bottom: var(--spacing-sm);">500+</div>
+            <div style="font-weight: 600;">Questions</div>
+            <p style="font-size: 0.85rem; color: var(--text-tertiary); margin-top: var(--spacing-xs);">Practice
+              questions across all subjects</p>
+          </div>
+          <div class="card card-compact text-center">
+            <div style="font-size: 2.5rem; margin-bottom: var(--spacing-sm);">100+</div>
+            <div style="font-weight: 600;">Study Materials</div>
+            <p style="font-size: 0.85rem; color: var(--text-tertiary); margin-top: var(--spacing-xs);">From beginner to
+              advanced</p>
+          </div>
+          <div class="card card-compact text-center">
+            <div style="font-size: 2.5rem; margin-bottom: var(--spacing-sm);">100+</div>
+            <div style="font-weight: 600;">Video Lectures</div>
+            <p style="font-size: 0.85rem; color: var(--text-tertiary); margin-top: var(--spacing-xs);">Free curated
+              content</p>
+          </div>
+          <div class="card card-compact text-center">
+            <div style="font-size: 2.5rem; margin-bottom: var(--spacing-sm);">30+</div>
+            <div style="font-weight: 600;">Years Coverage</div>
+            <p style="font-size: 0.85rem; color: var(--text-tertiary); margin-top: var(--spacing-xs);">Historical
+              syllabus data</p>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <h2 class="mb-lg">Recent Activity</h2>
+          <div id="recentActivity">
+            <p style="text-align: center; color: var(--text-tertiary); padding: var(--spacing-xl);">
+              No recent activity. Start your preparation journey today!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice Tests Page -->
+      <div id="tests" class="page">
+        <h1 class="mb-lg">Practice Tests</h1>
+
+        <div class="grid grid-2 mb-xl">
+          <!-- Test Selection -->
+          <div class="card" id="testSelection">
+            <h3 class="mb-md">Select Exam & Subject</h3>
+
+            <div class="form-group">
+              <label class="form-label">Exam Category</label>
+              <select class="form-select" id="examCategory">
+                <option value="">Choose exam...</option>
+                <option value="upsc">UPSC Civil Services</option>
+                <option value="ssc">SSC (CGL, CHSL, MTS)</option>
+                <option value="banking">Banking (IBPS, SBI, RBI)</option>
+                <option value="railway">Railway (RRB, RPF)</option>
+                <option value="state">State Services</option>
+                <option value="defense">Defense (NDA, CDS)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <select class="form-select" id="testSubject">
+                <option value="">First select exam category</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Difficulty Level</label>
+              <select class="form-select" id="testDifficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Number of Questions</label>
+              <select class="form-select" id="testQuestions">
+                <option value="10">10 Questions (Quick)</option>
+                <option value="25">25 Questions (Standard)</option>
+                <option value="50">50 Questions (Full Test)</option>
+                <option value="100">100 Questions (Mock Exam)</option>
+              </select>
+            </div>
+
+            <button class="btn btn-success btn-lg" id="startTestBtn" style="width: 100%;">
+              Start Test 🚀
+            </button>
+          </div>
+
+          <!-- Test Instructions -->
+          <div class="card">
+            <h3 class="mb-md">📋 Test Instructions</h3>
+            <ul style="list-style-position: inside; color: var(--text-secondary);">
+              <li class="mb-sm">✓ All questions are multiple choice</li>
+              <li class="mb-sm">✓ Each correct answer: +4 marks</li>
+              <li class="mb-sm">✓ Each wrong answer: -1 mark (negative marking)</li>
+              <li class="mb-sm">✓ You can navigate between questions freely</li>
+              <li class="mb-sm">✓ Timer will start automatically</li>
+              <li class="mb-sm">✓ Test will auto-submit when time expires</li>
+              <li class="mb-sm">✓ Review all answers before final submission</li>
+            </ul>
+
+            <div class="mt-lg"
+              style="padding: var(--spacing-md); background: var(--bg-secondary); border-radius: var(--radius-md);">
+              <h4 style="margin-bottom: var(--spacing-sm);">🎯 Tips for Success</h4>
+              <p style="font-size: 0.9rem; margin: 0;">
+                Read each question carefully. If unsure, mark for review and return later.
+                Time management is crucial - don't spend too long on any single question.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mock Interview Page -->
+      <div id="interview" class="page">
+        <h1 class="mb-lg">AI Mock Interview</h1>
+
+        <div class="grid grid-2">
+          <!-- Interview Configuration -->
+          <div class="card" id="interviewConfig">
+            <h3 class="mb-md">Configure Interview</h3>
+
+            <div class="form-group">
+              <label class="form-label">Interview Type</label>
+              <select class="form-select" id="interviewType">
+                <option value="personal">Personal Interview</option>
+                <option value="academic">Academic Background</option>
+                <option value="current-affairs">Current Affairs</option>
+                <option value="technical">Technical (Job-specific)</option>
+                <option value="mixed">Mixed (All Topics)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Duration (minutes)</label>
+              <select class="form-select" id="interviewDuration">
+                <option value="10">10 Minutes (Quick Practice)</option>
+                <option value="20">20 Minutes (Standard)</option>
+                <option value="30">30 Minutes (Full Mock)</option>
+              </select>
+            </div>
+
+            <button class="btn btn-success btn-lg" id="startInterviewBtn" style="width: 100%;">
+              Start Interview 🎤
+            </button>
+          </div>
+
+          <!-- Interview Info -->
+          <div class="card">
+            <h3 class="mb-md">🎙️ How It Works</h3>
+            <p>Our AI interview bot simulates a real interview panel experience:</p>
+            <ul style="list-style-position: inside; color: var(--text-secondary); margin-top: var(--spacing-md);">
+              <li class="mb-sm">✓ Personalized questions based on your profile</li>
+              <li class="mb-sm">✓ Follow-up questions to test depth of knowledge</li>
+              <li class="mb-sm">✓ Real-time feedback on your responses</li>
+              <li class="mb-sm">✓ Communication skills assessment</li>
+              <li class="mb-sm">✓ Detailed performance report at the end</li>
+            </ul>
+
+            <div class="mt-lg">
+              <h4 class="mb-sm">Recent Interview Sessions</h4>
+              <div id="recentInterviews" style="color: var(--text-tertiary); font-size: 0.9rem;">
+                No previous interviews. Start your first session!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Syllabus Page -->
+      <div id="syllabus" class="page">
+        <h1 class="mb-lg">Comprehensive Syllabus Library</h1>
+
+        <div class="card mb-xl">
+          <div class="grid grid-3">
+            <div class="form-group">
+              <label class="form-label">Exam</label>
+              <select class="form-select" id="syllabusExam">
+                <option value="">All Exams</option>
+                <option value="upsc">UPSC Civil Services</option>
+                <option value="ssc">SSC</option>
+                <option value="banking">Banking</option>
+                <option value="railway">Railway</option>
+                <option value="state">State Services</option>
+                <option value="defense">Defense</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <select class="form-select" id="syllabusSubject">
+                <option value="">All Subjects</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Year Range</label>
+              <select class="form-select" id="syllabusYear">
+                <option value="">All Years</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2020-2022">2020-2022</option>
+                <option value="2015-2019">2015-2019</option>
+                <option value="2010-2014">2010-2014</option>
+                <option value="2000-2009">2000-2009</option>
+                <option value="1995-1999">1995-1999</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-md">
+            <input type="text" class="form-input" id="syllabusSearch" placeholder="🔍 Search topics, keywords...">
+          </div>
+        </div>
+
+        <div id="syllabusContent">
+          <!-- Content will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Study Materials Page -->
+      <div id="materials" class="page">
+        <h1 class="mb-lg">📚 Study Materials Library</h1>
+
+        <div class="card mb-xl">
+          <div class="grid grid-4">
+            <div class="form-group">
+              <label class="form-label">Exam</label>
+              <select class="form-select" id="materialsExam">
+                <option value="">All Exams</option>
+                <option value="upsc">UPSC Civil Services</option>
+                <option value="ssc">SSC</option>
+                <option value="banking">Banking</option>
+                <option value="railway">Railway</option>
+                <option value="state">State Services</option>
+                <option value="defense">Defense</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <select class="form-select" id="materialsSubject">
+                <option value="">All Subjects</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Difficulty Level</label>
+              <select class="form-select" id="materialsDifficulty">
+                <option value="all">All Levels</option>
+                <option value="beginner">📗 Beginner</option>
+                <option value="intermediate">📙 Intermediate</option>
+                <option value="advanced">📕 Advanced</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <input type="text" class="form-input" id="materialsSearch" placeholder="🔍 Search materials..."
+                style="margin-top: 28px;">
+            </div>
+          </div>
+        </div>
+
+        <div id="materialsContent">
+          <!-- Content will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Videos Page -->
+      <!-- Videos Page (Disabled) -->
+      <!-- <div id="videos" class="page">
+        <h1 class="mb-lg">🎥 Video Library</h1>
+        <p style="max-width: 700px; margin-bottom: var(--spacing-xl);">Curated free educational videos from YouTube to
+          help you prepare for your exams</p>
+
+        <div class="card mb-xl">
+          <div class="grid grid-4">
+            <div class="form-group">
+              <label class="form-label">Exam</label>
+              <select class="form-select" id="videosExam">
+                <option value="">All Exams</option>
+                <option value="upsc">UPSC Civil Services</option>
+                <option value="ssc">SSC</option>
+                <option value="banking">Banking</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <select class="form-select" id="videosSubject">
+                <option value="">All Subjects</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select class="form-select" id="videosDifficulty">
+                <option value="all">All Levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <input type="text" class="form-input" id="videosSearch" placeholder="🔍 Search videos...">
+            </div>
+          </div>
+        </div>
+
+        <div id="videosContent">
+           Content will be populated by JavaScript 
+        </div>
+      </div> -->
+
+
+
+
+      <!-- Performance Page -->
+      <div id="progress" class="page">
+        <h1 class="mb-lg">📊 Your Performance Dashboard</h1>
+
+        <div class="grid grid-2">
+          <div>
+            <div class="card">
+              <h3 class="mb-md">📊 Overall Performance</h3>
+              <div class="mb-lg">
+                <div class="flex justify-between mb-sm">
+                  <span style="font-weight: 600;">Overall Progress</span>
+                  <span id="overallProgress">0%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div id="subjectProgress">
+                <!-- Subject-wise progress will be added here -->
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="mb-md">🏆 Achievements</h3>
+              <div id="achievements">
+                <p style="text-align: center; color: var(--text-tertiary); padding: var(--spacing-xl);">
+                  Complete tests and interviews to earn achievements!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="mb-md">📅 Daily Activity</h3>
+            <div id="dailyActivityChart">
+              <p style="text-align: center; color: var(--text-tertiary); padding: var(--spacing-xl);">
+                Loading activity data...
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="mb-md">📈 Performance Trends</h3>
+            <div id="performanceTrends">
+              <p style="text-align: center; color: var(--text-tertiary); padding: var(--spacing-xl);">
+                Your performance trends will appear here after completing tests.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Page -->
+      <div id="profile" class="page">
+        <h1 class="mb-lg">My Profile</h1>
+
+        <div class="card" style="max-width: 600px; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+          <div style="text-align: center; margin-bottom: 2rem;">
+            <div style="position: relative; width: 120px; height: 120px; margin: 0 auto 1.5rem;">
+              <img id="profilePicDisplay"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E"
+                alt="Profile"
+                style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background: #f5f5f5;">
+
+              <label for="profilePicInput"
+                style="position: absolute; bottom: 0; right: 0; background: var(--primary); color: white; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; border: 3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                📷
+              </label>
+              <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
+            </div>
+            <h2 id="displayName" style="margin-bottom: 0.2rem;">Guest User</h2>
+            <p id="displayGoal" style="color: var(--text-secondary); font-size: 0.9rem;">No goal set</p>
+          </div>
+
+          <form id="profileForm">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" id="profileName" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" class="form-input" id="profileDob">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Education / Qualification</label>
+              <select class="form-select" id="profileEducation">
+                <option value="">Select Qualification</option>
+                <option value="10th">10th Pass</option>
+                <option value="12th">12th Pass</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Graduate">Graduate (Bachelor's)</option>
+                <option value="Post Graduate">Post Graduate (Master's)</option>
+                <option value="PhD">PhD / Doctorate</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Target Exam / Goal</label>
+              <select class="form-select" id="profileGoalInput">
+                <option value="">Select Goal</option>
+                <option value="UPSC CSE">UPSC Civil Services</option>
+                <option value="SSC CGL">SSC CGL</option>
+                <option value="Bank PO">Bank PO/Clerk</option>
+                <option value="Railway">Railway Exams</option>
+                <option value="Defense">Defense (NDA/CDS)</option>
+                <option value="State PSC">State PSC</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">
+              💾 Save Profile
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg"
+              style="width: 100%; margin-top: 1rem; background: #ff7675; border: none; color: white;"
+              onclick="authManager.logout()">
+              🚪 Log Out
+            </button>
+          </form>
+        </div>
+      </div>
+  </main>
+
+  <!-- Test Interface Modal (Hidden by default) -->
+  <div id="testInterface"
+    style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg-primary); z-index: 2000; overflow-y: auto;">
+    <!-- Test content will be dynamically generated -->
+  </div>
+
+  <!-- Interview Interface Modal (Hidden by default) -->
+  <div id="interviewInterface"
+    style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg-primary); z-index: 2000; overflow-y: auto;">
+    <!-- Interview content will be dynamically generated -->
+  </div>
+
+
+
+  <script src="api/api-config.js"></script>
+  <script src="api/auth-service.js"></script>
+  <script src="api/api-client.js"></script>
+
+  <!-- Modules -->
+  <script src="modules/auth-manager.js"></script>
+  <script src="modules/profile-manager.js"></script>
+  <script src="modules/test-engine.js"></script>
+  <script src="modules/study-materials-manager.js?v=debug7"></script>
+  <script src="modules/syllabus-manager.js"></script>
+  <script src="modules/ai-interview.js?v=duplicate-fix-v2"></script>
+  <script src="modules/progress-tracker.js"></script>
+  <script src="app.js?v=interview-fix"></script>
+
+  <style>
+    /* Critical Visibility Fixes */
+    .page {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .page.active {
+      display: block !important;
+      opacity: 1 !important;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Material Viewer Styles - Premium Design */
+    .material-viewer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fdfdfd;
+      /* Off-white for readability */
+      z-index: 2000;
+      overflow-y: auto;
+      display: none;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .material-viewer.active {
+      display: block;
+    }
+
+    .viewer-header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eaeaea;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .viewer-controls {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-back {
+      background: transparent;
+      color: #555;
+      border: 1px solid #ddd;
+    }
+
+    .btn-back:hover {
+      background: #f5f5f5;
+      border-color: #ccc;
+      color: #333;
+    }
+
+    .btn-download {
+      background: #6c5ce7;
+      color: white;
+      box-shadow: 0 2px 4px rgba(108, 92, 231, 0.2);
+    }
+
+    .btn-download:hover {
+      background: #5b4cc4;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(108, 92, 231, 0.3);
+    }
+
+    .btn-download.docx {
+      background: #0984e3;
+      /* Word Blue */
+      box-shadow: 0 2px 4px rgba(9, 132, 227, 0.2);
+    }
+
+    .btn-download.docx:hover {
+      background: #0076cf;
+      box-shadow: 0 4px 8px rgba(9, 132, 227, 0.3);
+    }
+
+    .viewer-container {
+      max-width: 850px;
+      /* Optimal reading width */
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    /* Summary Card Redesign */
+    .viewer-summary-card {
+      background: white;
+      border: 1px solid #eee;
+      border-left: 4px solid #6c5ce7;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .viewer-summary-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6c5ce7;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .key-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .topic-tag {
+      background: #f0eeff;
+      /* Light purple tint */
+      color: #5b4cc4;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Content Typography */
+    .markdown-content {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      /* Comfortable reading height */
+      color: #2d3436;
+    }
+
+    .markdown-content h1 {
+      font-size: 2.2rem;
+      color: #1a1a1a;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .markdown-content h2 {
+      font-size: 1.6rem;
+      color: #2d3436;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+
+    .markdown-content h3 {
+      font-size: 1.3rem;
+      color: #444;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .markdown-content p {
+      margin-bottom: 1.5rem;
+    }
+
+    .markdown-content ul,
+    .markdown-content ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .markdown-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    .markdown-content strong {
+      color: #000;
+      font-weight: 600;
+    }
+
+    /* Date highlight styling for timeline */
+    .date-highlight {
+      font-family: 'Roboto Mono', monospace;
+      background: #fff3cd;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.95em;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+
+    #viewerTitle {
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #111;
+      line-height: 1.2;
+    }
+
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      .material-viewer,
+      .material-viewer * {
+        visibility: visible;
+      }
+
+      .material-viewer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 0;
+        width: 100%;
+        background: white;
+        z-index: 9999;
+      }
+
+      .viewer-header,
+      .viewer-controls,
+      .btn-back {
+        display: none !important;
+      }
+
+      .viewer-container {
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+
+  <!-- Material Page Viewer -->
+  <div id="materialViewer" class="material-viewer">
+    <div class="viewer-header">
+      <button class="btn-icon btn-back" onclick="studyMaterialsManager.closeViewer()">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+      <div class="viewer-controls">
+        <button class="btn-icon btn-download docx" onclick="studyMaterialsManager.downloadDocx()">
+          <i class="fas fa-file-word"></i> Export DOCX
+        </button>
+        <button class="btn-icon btn-download" onclick="studyMaterialsManager.downloadPdf()">
+          <i class="fas fa-file-pdf"></i> Export PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="viewer-container">
+      <div style="margin-bottom:3rem; text-align:center;">
+        <p id="viewerMeta"
+          style="color: #666; margin-bottom: 1rem; font-size: 0.95rem; text-transform:uppercase; letter-spacing:1px; font-weight:500;">
+        </p>
+        <h1 id="viewerTitle" style="font-size: 3rem; margin-bottom: 1.5rem;"></h1>
+      </div>
+
+      <!-- Summary Section (Brief Version) -->
+      <div class="viewer-summary-card">
+        <h3><i class="fas fa-bolt"></i> Quick Summary</h3>
+        <p id="viewerDescription" style="font-size: 1.1rem; line-height:1.6; color:#444; margin-bottom:0;"></p>
+        <div id="viewerTopics" class="key-topics"></div>
+      </div>
+
+      <div id="viewerBody" class="markdown-content"></div>
+    </div>
+  </div>
+
+  <!-- Interview Interface Modal (Hidden by default) -->
+  <div id="interviewInterface"
+    style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg-primary); z-index: 2000; overflow-y: auto;">
+    <!-- Content populated by JS -->
+  </div>
+
+
+</body>
+
+</html>
