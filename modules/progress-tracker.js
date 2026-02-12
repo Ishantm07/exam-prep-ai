@@ -276,4 +276,5 @@ class ProgressTracker {
 }
 
 // Global progress tracker instance
-window.progressTracker = new ProgressTracker();
+var progressTracker = new ProgressTracker();
+window.progressTracker = progressTracker;

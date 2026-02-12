@@ -55,4 +55,5 @@ class AuthService {
 }
 
 // Create singleton instance
-window.authService = new AuthService();
+var authService = new AuthService();
+window.authService = authService;

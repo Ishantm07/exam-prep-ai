@@ -263,4 +263,5 @@ class ProfileManager {
     }
 }
 
-window.profileManager = new ProfileManager();
+var profileManager = new ProfileManager();
+window.profileManager = profileManager;

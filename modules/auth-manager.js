@@ -241,5 +241,5 @@ class AuthManager {
     }
 }
 
-const authManager = new AuthManager();
+var authManager = new AuthManager();
 window.authManager = authManager;

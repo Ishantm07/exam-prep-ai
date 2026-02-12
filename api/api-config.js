@@ -1,5 +1,5 @@
 // API Configuration
-const API_CONFIG = {
+var API_CONFIG = {
     // Dynamically set BASE_URL based on the environment
     // Switch to your production domain when deploying (e.g., https://api.yourdomain.in)
     BASE_URL: (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '')

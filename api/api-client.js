@@ -189,4 +189,5 @@ style.textContent = `
 document.head.appendChild(style);
 
 // Create singleton instance
-window.apiClient = new APIClient();
+var apiClient = new APIClient();
+window.apiClient = apiClient;
