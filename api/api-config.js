@@ -1,10 +1,9 @@
 // API Configuration
 var API_CONFIG = {
-    // Dynamically set BASE_URL based on the environment
-    // Switch to your production domain when deploying (e.g., https://api.yourdomain.in)
+    // Auto-detects environment: uses Render backend in production, localhost in dev
     BASE_URL: (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '')
         ? 'http://localhost:8080/api/v1'
-        : 'https://examprep-api.yourdomain.in/api/v1',
+        : 'https://examprep-backend.onrender.com/api/v1',
     TIMEOUT: 30000, // 30 seconds
 
     ENDPOINTS: {

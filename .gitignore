@@ -4,8 +4,8 @@
 *.dll
 *.so
 *.dylib
-server
-seeder
+server.exe
+seeder.exe
 
 # OS files
 .DS_Store
